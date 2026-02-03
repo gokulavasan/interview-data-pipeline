@@ -27,7 +27,7 @@ export function isWithinExtractionWindow(
   }
 
   const utcNow = getUtcNow();
-  const currentDay = WEEKDAYS[utcNow.getDay()];
+  const currentDay = WEEKDAYS[utcNow.getUTCDay()];
 
   // Check if today is a scheduled day
   if (!schedule.days.includes(currentDay)) {
@@ -58,7 +58,7 @@ export function isExtractionOverdue(connection: ExtractionConnection): boolean {
   }
 
   const utcNow = getUtcNow();
-  const currentDay = WEEKDAYS[utcNow.getDay()];
+  const currentDay = WEEKDAYS[utcNow.getUTCDay()];
 
   // If today isn't a scheduled day, not overdue
   if (!schedule.days.includes(currentDay)) {
